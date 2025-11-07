@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{nav::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12 mt-5">
+				<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<h1 class="text-center fs-3 fw-bold">Category Details</h1>
+				
+				 <th:block th:if="${session.msg}">
+				<p class="text-success fw-bold text-center">[[${session.msg}]]</p>
+				<th:block th:text="${@removeSessionImpl.removeSessionMessage}"></th:block>
+				</th:block>
+				
+				<div class="card-body">
+				<table class="table">
+  				<thead>
+			    <tr>
+			      <th scope="col">SI No</th>
+			      <th scope="col">Image</th>
+			      <th scope="col">title</th>
+			      <th scope="col">Category</th>
+			      <th scope="col">Price</th>
+			       <th scope="col">Discount</th>
+			       <th scope="col">DiscountPrice</th>
+			       <th scope="col">Active</th>
+		          <th scope="col">Stock</th>
+			      <th scope="col">Action</th>
+			    </tr>
+			  </thead>
+			  <tbody>
+   			 <tr th:each="p,c:${products}">
+   			 <th scope="row">[[${c.count}]]</th>
+   			 <td>
+   			 <img th:src="@{'/img/'+${p.image}}" height="50px" width="50px">
+   			 </td>
+		      <td>[[${p.title}]]</td>
+		      <td>[[${p.category}]]</td>
+		       <td>[[${p.discountPrice}]]</td>
+		       <td>[[${p.discount}]]</td>
+		         <td>[[${p.price}]]</td>
+		          <td>[[${p.isActive}]]</td>
+		      <td>[[${p.stock}]]</td>
+		      <td><a class="btn btn-success fw-bold text-uppercase" 
+		      th:href="@{'/admin/editProduct/'+${p.id}}">Edit</a>
+		      
+		      <a class="btn btn-danger fw-bold text-uppercase" 
+		     th:href="@{'/admin/deleteProduct/'+${p.id}}">Delete</a></td>
+		    </tr>
+
+			</tbody>
+		</table>
+		</div>
+				</div>
+		</div>		
+		</div>
+	</div>
+	</section>
+</body>
+</html>

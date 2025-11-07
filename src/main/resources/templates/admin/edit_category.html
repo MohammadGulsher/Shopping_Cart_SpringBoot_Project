@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{nav::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="conatiner mt-3 p-3">
+			<div class="row">
+				<div class="col-md-4 offset-md-4">
+				<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<h1 class="text-center fw-bold"> Edit Category</h1>
+				
+				<th:block th:if="${session.msg}">
+				<p class="text-success fw-bold text-center">[[${session.msg}]]</p>
+				<th:block th:text="${@removeSessionImpl.removeSessionMessage}"></th:block>
+				</th:block>
+				
+				<th:block th:if="${session.error}">
+				<p class="text-danger fw-bold text-center">[[${session.error}]]</p>
+				<th:block th:text="${@removeSessionImpl.removeSessionMessage}"></th:block>
+				</th:block>
+				
+					<div class="card-body">
+					<form action="/admin/updateCategory" method="post" 
+					enctype="multipart/form-data">
+ 						<input type="hidden" name="id" th:value="${category.id}">
+						<div class="mb-3">
+							<label>Enter Category</label>
+							<input type=text class="form-control" name="name"
+							th:value="${category.name}">
+						</div>
+						
+						<div>
+						<label>Status</label>
+						<div class="form-check">
+  						<input class="form-check-input" type="radio" name="isActive" 
+  						th:value="${category.isActive}"
+  							checked value="true"	id="flexRadioDefault1" >
+  						<label class="form-check-label" for="flexRadioDefault1">
+						    Active
+						  </label>
+						</div>
+						
+						<div class="form-check">
+						  <input class="form-check-input" type="radio" name="isActive" 
+						  	th:value="${category.isActive}"
+						  id="flexRadioDefault2" checked value="false">
+						  <label class="form-check-label" for="flexRadioDefault2">
+						    Inactive
+						  </label>
+						</div>
+						</div>
+						
+						<div class="mb-3">
+							<label>Upload File</label>
+							<input type=file class="form-control" name="file">
+							
+							<div class="text-center">
+							<img th:src="@{'/img/'+${category.imgageName}}" height="60px" width="60px">	
+							</div>
+							
+						</div>
+						
+						<div class="text-center">
+						<button class="btn btn-primary " type="submit">Update</button>		
+						</div>
+						
+						</div>
+					</form>
+					</div>
+				</div>
+				<!-- End From -->	
+			</div>
+		</div>
+	</section>
+</body>
+</html>

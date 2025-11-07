@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{nav::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+	<div class="container p-5">
+		<h1 class="text-center fs-3 mt-3 fw-bold">Admin Dashboard</h1>
+			<div class="row">
+			<div class="col-md-4">
+			<a href="/admin/loadProduct" class="text-decoration-none">
+			<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<div class="card-body text-center text-primary">
+					<i class="fa-solid fa-plus fa-2x"></i>
+					<p class="fs-5 fw-bold">Add Product</p>
+					
+				</div>
+			</div>
+			</a>
+			</div>
+			
+			<div class="col-md-4">
+			<a href="/admin/category" class="text-decoration-none">
+			<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<div class="card-body text-center text-warning">
+					<i class="fa-solid fa-list  fa-2x"></i>
+					<p class="fs-5 fw-bold">Add Category</p>
+					
+				</div>
+			</div>
+			</a>
+			</div>
+			
+			<div class="col-md-4">
+			<a href="/admin/loadviewProduct" class="text-decoration-none">
+			<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<div class="card-body text-center text-success">
+				<i class="fa-solid fa-table-list fa-2x"></i>
+					<p class="fs-5 fw-bold">View Product</p>
+					
+				</div>
+			</div>
+			</a>
+			</div>
+			
+			<div class="col-md-4">
+			<a href="" class="text-decoration-none">
+			<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<div class="card-body text-center text-warning">
+					<i class="fa-solid fa-table-list fa-2x"></i>
+					<p class="fs-5 fw-bold">Orders Product</p>
+					
+				</div>
+			</div>
+			</a>
+			</div>
+			
+			<div class="col-md-4">
+			<a href="" class="text-decoration-none">
+			<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<div class="card-body text-center text-success">
+					<i class="fa-solid fa-user-plus fa-2x"></i>
+					<p class="fs-5 fw-bold">User Product</p>
+					
+				</div>
+			</div>
+			</a>
+			</div>
+			
+				<div class="col-md-4">
+			<a href="" class="text-decoration-none">
+			<div class="card card shadow-lg p-3 mb-5 bg-body rounded">
+				<div class="card-body text-center text-primary">
+					<i class="fa-solid fa-user-plus fa-2x"></i>
+					<p class="fs-5 fw-bold">Admin Product</p>
+					
+				</div>
+			</div>
+			</a>
+			</div>
+			
+			</div>
+	</div>
+	</section>
+	
+</body>
+</html>
